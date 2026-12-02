@@ -4,6 +4,28 @@ import {
 } from 'lucide-react';
 
 export const BRAND = 'GrowMind AI';
+/** Canonical public domain (custom domain from the nicrobben3-gif/growmind-ai.net GitHub Pages repo's CNAME). */
+export const SITE_HOST = 'growmind-ai.net';
+export const SITE_URL = `https://${SITE_HOST}`;
+/** Absolute link to a path on the canonical domain, e.g. siteUrl('/app'). */
+export const siteUrl = (path = '/') => `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`;
+/** Where auth emails should send people back to: the canonical domain in production, the current origin in previews/dev. */
+export const authRedirectUrl = (path = '/app') => {
+  const host = typeof window !== 'undefined' ? window.location.hostname : SITE_HOST;
+  const onCanonical = host === SITE_HOST || host === `www.${SITE_HOST}`;
+  return onCanonical || typeof window === 'undefined' ? siteUrl(path) : `${window.location.origin}${path}`;
+};
+/** Paths from the original static growmind-ai.net site, redirected into this app so old links keep working. */
+export const LEGACY_REDIRECTS: { from: string; to: string }[] = [
+  { from: '/index.html', to: '/' },
+  { from: '/login', to: '/?signin=1' },
+  { from: '/login.html', to: '/?signin=1' },
+  { from: '/dashboard', to: '/app' },
+  { from: '/dashboard-header.html', to: '/app' },
+  { from: '/template-factory.html', to: '/app' },
+  { from: '/calendar', to: '/app?view=calendar' },
+  { from: '/brand-voice', to: '/app?view=brand' },
+];
 export const CRM_SUBSCRIBE_URL = 'https://famous.ai/api/crm/6b09747f7f11278e6b016baa/subscribe';
 export const BOOKING_URL =
   'https://famous.ai/api/crm/6b09747f7f11278e6b016baa/calendar/public?calendarId=67f2c63f-d0d0-4ea7-a7cc-bed1d7824bb2&view=booking';

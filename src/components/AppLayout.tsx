@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { toast } from 'sonner';
 import { supabase } from '@/lib/supabase';
 import { useSession } from '@/hooks/useSession';
@@ -22,8 +23,10 @@ const AppLayout: React.FC = () => {
   const [demoOpen, setDemoOpen] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
   const [legal, setLegal] = useState<'privacy' | 'terms' | null>(null);
-  const { user } = useSession();
+  const { user, loading } = useSession();
   const userEmail = user?.email ?? null;
+  const [params, setParams] = useSearchParams();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const { data: sub } = supabase.auth.onAuthStateChange((event) => {
@@ -31,6 +34,15 @@ const AppLayout: React.FC = () => {
     });
     return () => sub.subscription.unsubscribe();
   }, []);
+
+  // Legacy growmind-ai.net/login links arrive as /?signin=1: open sign-in, or go straight to the workspace if already signed in.
+  useEffect(() => {
+    if (params.get('signin') !== '1' || loading) return;
+    if (user) { navigate('/app', { replace: true }); return; }
+    setAuthOpen(true);
+    params.delete('signin');
+    setParams(params, { replace: true });
+  }, [params, loading, user, navigate, setParams]);
 
   const openTrial = () => setTrial({ open: true });
   const openDemo = () => setDemoOpen(true);

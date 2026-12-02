@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Pencil, Trash2, CalendarClock, Loader2, X, Check, CalendarX, CheckCircle2 } from 'lucide-react';
 import {
-  PLATFORMS, STATUS_STYLES, MAX_POST_LENGTH, platformLabel, toLocalInput, formatDateTime,
+  PLATFORMS, STATUS_STYLES, MAX_POST_LENGTH, platformLabel, platformColors, toLocalInput, formatDateTime,
   type Post, type PostUpdate,
 } from '@/lib/posts';
 
@@ -51,7 +51,9 @@ const PostCard: React.FC<Props> = ({ post, onUpdate, onDelete }) => {
   return (
     <article className="flex flex-col rounded-2xl border border-white/10 bg-white/[0.04] p-5 transition hover:border-violet-400/30">
       <header className="flex flex-wrap items-center gap-2">
-        <span className="rounded-lg bg-violet-500/20 px-2.5 py-1 text-xs font-semibold text-violet-200">{platformLabel(post.platform)}</span>
+        <span className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold ${platformColors(post.platform).badge}`}>
+          <span className={`h-1.5 w-1.5 rounded-full ${platformColors(post.platform).dot}`} />{platformLabel(post.platform)}
+        </span>
         <span className={`rounded-full border px-2.5 py-0.5 text-xs font-medium capitalize ${STATUS_STYLES[post.status]}`}>{post.status}</span>
         <span className="ml-auto text-xs text-indigo-300/70">Created {formatDateTime(post.created_at)}</span>
       </header>
@@ -69,11 +71,20 @@ const PostCard: React.FC<Props> = ({ post, onUpdate, onDelete }) => {
         <p className="mt-4 flex-1 whitespace-pre-wrap text-sm leading-relaxed text-indigo-50">{post.content}</p>
       )}
 
-      {post.scheduled_for && mode !== 'schedule' && (
-        <p className="mt-4 flex items-center gap-2 text-xs text-amber-200">
-          <CalendarClock className="h-4 w-4" />
-          {post.status === 'published' ? 'Was scheduled for' : 'Scheduled for'} {formatDateTime(post.scheduled_for)}
-        </p>
+      {(post.scheduled_for || post.published_at) && mode !== 'schedule' && (
+        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-xs">
+          {post.scheduled_for && (
+            <p className={`flex items-center gap-2 ${post.status === 'published' ? 'text-indigo-300/70' : 'text-amber-200'}`}>
+              <CalendarClock className="h-4 w-4" />
+              {post.status === 'published' ? 'Was scheduled for' : 'Scheduled for'} {formatDateTime(post.scheduled_for)}
+            </p>
+          )}
+          {post.status === 'published' && post.published_at && (
+            <p className="flex items-center gap-2 text-lime-300">
+              <CheckCircle2 className="h-4 w-4" />Published {formatDateTime(post.published_at)}
+            </p>
+          )}
+        </div>
       )}
 
       {mode === 'schedule' && (

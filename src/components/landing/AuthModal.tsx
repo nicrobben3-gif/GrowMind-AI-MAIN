@@ -3,6 +3,7 @@ import { Loader2, Brain } from 'lucide-react';
 import Modal from './Modal';
 import { supabase } from '@/lib/supabase';
 import { isValidEmail, subscribeContact } from '@/lib/crm';
+import { authRedirectUrl } from '@/data/site';
 
 const inputCls =
   'w-full rounded-xl bg-white/5 border border-white/15 px-4 py-3 text-white placeholder:text-indigo-200/50 focus:outline-none focus:ring-2 focus:ring-lime-400/70';
@@ -34,7 +35,8 @@ const AuthModal: React.FC<{ open: boolean; onClose: () => void; initialMode?: 's
         onClose();
       } else {
         const { data, error: err } = await supabase.auth.signUp({
-          email: email.trim(), password, options: { data: { full_name: name.trim() } },
+          email: email.trim(), password,
+          options: { data: { full_name: name.trim() }, emailRedirectTo: authRedirectUrl('/app') },
         });
         if (err) throw err;
         subscribeContact({ email, name, phone, smsOptIn, source: 'signup', tags: ['account', 'trial'] }).catch(() => {});

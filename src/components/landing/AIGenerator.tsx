@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Sparkles, Loader2, Copy, Check, RefreshCw, Save, LogIn } from 'lucide-react';
+import { Sparkles, Loader2, Copy, Check, RefreshCw, Save, LogIn, Wand2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { supabase } from '@/lib/supabase';
 import { PLATFORMS, createDraft, type Post } from '@/lib/posts';
@@ -13,15 +13,22 @@ interface Props {
   onSaved?: (post: Post) => void;
   /** Called when a signed-out visitor tries to save (e.g. to open the sign-in modal). */
   onRequireAuth?: () => void;
+  /** Name of the saved brand profile, when the parent knows it (workspace). Shows the brand voice toggle label. */
+  brandName?: string | null;
+  /** Whether the signed-in user has a saved brand profile. */
+  hasBrandProfile?: boolean;
+  /** Opens the Brand Voice settings (workspace only). */
+  onEditBrand?: () => void;
 }
 
-const AIGenerator: React.FC<Props> = ({ onSaved, onRequireAuth }) => {
+const AIGenerator: React.FC<Props> = ({ onSaved, onRequireAuth, brandName, hasBrandProfile, onEditBrand }) => {
   const { user } = useSession();
   const [topic, setTopic] = useState('');
   const [platform, setPlatform] = useState<string>('linkedin');
   const [tone, setTone] = useState('confident');
+  const [useBrandVoice, setUseBrandVoice] = useState(true);
   const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState<{ text: string; score: number; platform: string } | null>(null);
+  const [result, setResult] = useState<{ text: string; score: number; platform: string; brandApplied: boolean } | null>(null);
   const [error, setError] = useState('');
   const [copied, setCopied] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -31,10 +38,10 @@ const AIGenerator: React.FC<Props> = ({ onSaved, onRequireAuth }) => {
     e?.preventDefault();
     if (!topic.trim()) return setError('Enter a topic to generate a post.');
     setError(''); setLoading(true); setResult(null);
-    const { data, error: fnErr } = await supabase.functions.invoke('generate-post', { body: { topic, platform, tone } });
+    const { data, error: fnErr } = await supabase.functions.invoke('generate-post', { body: { topic, platform, tone, useBrandVoice } });
     setLoading(false);
     if (fnErr || data?.error || !data?.text) return setError(data?.error || 'Generation failed. Please try again.');
-    setResult({ text: data.text, score: data.score, platform });
+    setResult({ text: data.text, score: data.score, platform, brandApplied: !!data.brandVoiceApplied });
   };
 
   const copy = async () => {
@@ -88,6 +95,23 @@ const AIGenerator: React.FC<Props> = ({ onSaved, onRequireAuth }) => {
             {TONES.map((t) => <option key={t} value={t}>{t}</option>)}
           </select>
         </div>
+        {user && hasBrandProfile !== false && (
+          <label className="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/5 px-3 py-2">
+            <span className="flex min-w-0 items-center gap-2 text-xs text-indigo-100">
+              <Wand2 className="h-3.5 w-3.5 shrink-0 text-violet-300" />
+              <span className="truncate">Use brand voice{brandName ? `: ${brandName}` : ''}</span>
+            </span>
+            <span className="flex items-center gap-2">
+              {onEditBrand && <button type="button" onClick={(e) => { e.preventDefault(); onEditBrand(); }} className="text-[11px] text-indigo-300 underline-offset-2 hover:text-white hover:underline">Edit</button>}
+              <input type="checkbox" checked={useBrandVoice} onChange={(e) => setUseBrandVoice(e.target.checked)} className="h-4 w-4 accent-lime-400" aria-label="Use brand voice" />
+            </span>
+          </label>
+        )}
+        {user && hasBrandProfile === false && onEditBrand && (
+          <button type="button" onClick={onEditBrand} className="flex w-full items-center gap-2 rounded-xl border border-dashed border-white/15 px-3 py-2 text-left text-xs text-indigo-200 hover:bg-white/5">
+            <Wand2 className="h-3.5 w-3.5 text-violet-300" />Set up your Brand Voice so drafts sound like you
+          </button>
+        )}
         <button type="submit" disabled={loading} className="gm-glow inline-flex w-full items-center justify-center gap-2 rounded-xl bg-lime-400 py-3 text-sm font-semibold text-indigo-950 hover:bg-lime-300 disabled:opacity-70">
           {loading ? <><Loader2 className="h-4 w-4 animate-spin" />Generating...</> : <><Sparkles className="h-4 w-4" />Generate with AI</>}
         </button>
@@ -99,7 +123,10 @@ const AIGenerator: React.FC<Props> = ({ onSaved, onRequireAuth }) => {
         {result && (
           <div className="animate-fade-in">
             <div className="mb-2 flex items-center justify-between">
-              <span className="rounded-full bg-lime-400/15 px-2 py-0.5 text-[11px] font-semibold text-lime-300">AI score {result.score}/100</span>
+              <span className="flex flex-wrap items-center gap-1.5">
+                <span className="rounded-full bg-lime-400/15 px-2 py-0.5 text-[11px] font-semibold text-lime-300">AI score {result.score}/100</span>
+                {result.brandApplied && <span className="inline-flex items-center gap-1 rounded-full bg-violet-500/20 px-2 py-0.5 text-[11px] font-semibold text-violet-200"><Wand2 className="h-3 w-3" />Brand voice</span>}
+              </span>
               <div className="flex gap-1">
                 <button onClick={() => generate()} className="rounded-lg p-1.5 text-indigo-200 hover:bg-white/10" aria-label="Regenerate"><RefreshCw className="h-4 w-4" /></button>
                 <button onClick={copy} className="rounded-lg p-1.5 text-indigo-200 hover:bg-white/10" aria-label="Copy">{copied ? <Check className="h-4 w-4 text-lime-400" /> : <Copy className="h-4 w-4" />}</button>
