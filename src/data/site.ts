@@ -1,5 +1,6 @@
 import {
   Sparkles, CalendarClock, BarChart3, Hash, Layers, ShieldCheck, Zap, Users, Wand2,
+  PhoneCall, Globe, MessageSquareText,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -31,10 +32,10 @@ export const BOOKING_URL =
   'https://famous.ai/api/crm/6b09747f7f11278e6b016baa/calendar/public?calendarId=67f2c63f-d0d0-4ea7-a7cc-bed1d7824bb2&view=booking';
 
 export const NAV_LINKS = [
+  { label: 'Services', href: '#services' },
   { label: 'Product', href: '#dashboard' },
   { label: 'Features', href: '#features' },
   { label: 'Pricing', href: '#pricing' },
-  { label: 'Customers', href: '#testimonials' },
   { label: 'About', href: '#about' },
   { label: 'FAQ', href: '#faq' },
 ];
@@ -52,67 +53,78 @@ export const FEATURES: Feature[] = [
   { icon: ShieldCheck, title: 'Enterprise Security', desc: 'Encrypted credentials, prompt-injection defenses, rate limiting and audit logs built in by default.', tag: 'Protect' },
 ];
 
+export interface Service { icon: LucideIcon; title: string; body: string; price?: string }
+export const SERVICES: Service[] = [
+  {
+    icon: PhoneCall,
+    title: 'Missed-call text-back',
+    body: 'Missed a call while you were on a job? We text the caller back for you, so they do not book the shop down the street.',
+  },
+  {
+    icon: MessageSquareText,
+    title: 'AI social media manager',
+    body: 'We write, schedule and report your social media for you, so your page keeps working while you are on a job.',
+  },
+  {
+    icon: Globe,
+    title: 'Websites for local businesses',
+    body: 'Need a website for your business? We build a clean one for a flat $300.',
+    price: '$300, one time',
+  },
+];
+
 export interface Plan {
   id: string; name: string; tagline: string; monthly: number | null; annual: number | null;
   features: string[]; cta: string; popular?: boolean;
 }
+export const PLAN_FREE_NOTE =
+  'The Free plan gives you 3 AI posts a week on 1 platform, with the GrowMind-AI watermark, and no card.';
+
 export const PLANS: Plan[] = [
   {
-    id: 'starter', name: 'Starter', tagline: 'For creators getting serious about growth', monthly: 19, annual: 15,
-    features: ['30 AI-generated posts / month', '2 connected platforms', 'Basic scheduling queue', 'No watermark', 'Email support'],
-    cta: 'Start Free Trial',
+    id: 'bronze', name: 'Bronze', tagline: 'For a business getting started', monthly: 19, annual: null,
+    features: ['30 AI posts a month', '2 social platforms', 'Basic scheduling', 'No watermark'],
+    cta: 'Start free',
   },
   {
-    id: 'pro', name: 'Pro', tagline: 'For brands and teams scaling fast', monthly: 49, annual: 39, popular: true,
-    features: ['150 AI-generated posts / month', '5 connected platforms', 'Content calendar & analytics', 'Hashtag intelligence', 'Brand voice training', 'Optimal timing ML'],
-    cta: 'Start Free Trial',
+    id: 'silver', name: 'Silver', tagline: 'For a business posting every week', monthly: 49, annual: null, popular: true,
+    features: ['150 AI posts a month', '5 social platforms', 'Calendar view', 'Analytics', 'Hashtag suggestions'],
+    cta: 'Start free',
   },
   {
-    id: 'enterprise', name: 'Enterprise', tagline: 'For agencies and large organizations', monthly: null, annual: null,
-    features: ['Unlimited posts (fair use)', 'All platforms', 'Full analytics suite', 'Premium AI tools & templates', 'SSO, roles & audit logs', 'Dedicated success manager'],
-    cta: 'Talk to Sales',
+    id: 'gold', name: 'Gold', tagline: 'For a busy shop or a small agency', monthly: 99, annual: null,
+    features: ['500 AI posts a month', '10 social platforms', 'Advanced analytics', 'Premium templates', 'Priority support'],
+    cta: 'Start free',
   },
-];
-
-export const TESTIMONIALS = [
-  { name: 'Sarah Mitchell', role: 'Head of Marketing', company: 'Lumora', img: 'https://d64gsuwffb70l.cloudfront.net/6b09747f7f11278e6b016baa_1795781985314_d3cf5652.webp', quote: 'GrowMind cut our content production time by 70%. We went from posting twice a week to daily across five platforms without hiring.', metric: '+312% reach' },
-  { name: 'David Chen', role: 'Founder & CEO', company: 'Northpeak', img: 'https://d64gsuwffb70l.cloudfront.net/6b09747f7f11278e6b016baa_1795781985789_fc8d0ed7.webp', quote: 'The optimal timing engine alone paid for itself in a month. Our engagement rate nearly doubled and the analytics actually explain why.', metric: '1.9x engagement' },
-  { name: 'Amara Okafor', role: 'Growth Lead', company: 'Brightloop', img: 'https://d64gsuwffb70l.cloudfront.net/6b09747f7f11278e6b016baa_1795781986538_ce78828f.webp', quote: 'Brand voice training is uncanny. Drafts sound like our team wrote them, and the approval workflow keeps everyone aligned.', metric: '70% time saved' },
-  { name: 'Marcus Rivera', role: 'Agency Director', company: 'Vantage Social', img: 'https://d64gsuwffb70l.cloudfront.net/6b09747f7f11278e6b016baa_1795781988020_62a7dd09.webp', quote: 'We manage 40+ client accounts from one workspace now. GrowMind is the backbone of our entire social operation.', metric: '40+ accounts' },
-  { name: 'Elena Novak', role: 'Content Strategist', company: 'Kinetic Labs', img: 'https://d64gsuwffb70l.cloudfront.net/6b09747f7f11278e6b016baa_1795781991817_a09e6345.webp', quote: 'Hashtag intelligence surfaced trends days before competitors caught on. That early-mover advantage has been huge for us.', metric: '+58% followers' },
-  { name: 'James Whitaker', role: 'VP Demand Gen', company: 'Orbitly', img: 'https://d64gsuwffb70l.cloudfront.net/6b09747f7f11278e6b016baa_1795781991263_e3a3226a.webp', quote: 'Finally a platform that connects social content to pipeline. Our sales team now asks marketing for more posts.', metric: '+44% pipeline' },
-];
-
-export const LOGOS = ['Lumora', 'Northpeak', 'Brightloop', 'Vantage', 'Kinetic', 'Orbitly', 'Helix', 'Quantia'];
-
-export const STATS = [
-  { value: 12000, suffix: '+', label: 'Brands growing' },
-  { value: 4.8, suffix: 'M', label: 'Posts published', decimals: 1 },
-  { value: 312, suffix: '%', label: 'Avg. reach lift' },
-  { value: 99.9, suffix: '%', label: 'Uptime SLA', decimals: 1 },
+  {
+    id: 'platinum', name: 'Platinum', tagline: 'For multi-location businesses', monthly: 199, annual: null,
+    features: ['Unlimited posts (fair use)', 'All social platforms', 'Full analytics suite', 'Premium AI tools', '$100 Google Ads credit'],
+    cta: 'Start free',
+  },
 ];
 
 export const FAQS = [
-  { q: 'How does the free trial work?', a: 'You get 14 days of full Pro access with no credit card required. At the end of the trial you can pick a plan or continue on the free tier with 3 posts per week.' },
-  { q: 'Which social platforms are supported?', a: 'LinkedIn, X (Twitter), Instagram, Facebook, TikTok, Threads, Pinterest and YouTube Community. Enterprise customers can request custom integrations.' },
-  { q: 'Will the AI content sound like my brand?', a: 'Yes. Brand Voice Training analyzes your past content to learn tone, vocabulary and structure. Every draft is editable before it is published.' },
+  { q: 'What is missed-call text-back?', a: 'When a call goes unanswered, we text the caller back for you, so they do not call the next business on their list. It runs on the phone number you already use.' },
+  { q: 'Do you build websites?', a: 'Yes. We build a clean, mobile-ready website for your business for a flat $300, one time. Book a call and ask for a website build.' },
+  { q: 'What does it cost?', a: 'The Free plan gives you 3 AI posts a week on 1 platform. Paid plans are $19, $49, $99 and $199 a month. A website build is a flat $300, one time.' },
+  { q: 'Which social platforms are supported?', a: 'LinkedIn, X (Twitter), Instagram, Facebook, TikTok, Threads, Pinterest and YouTube Community. Publishing to a platform needs its account connected first.' },
+  { q: 'Will the AI content sound like my business?', a: 'Yes. Brand Voice Training learns your tone from your past content. Every draft is editable before it is published.' },
   { q: 'What payment methods do you accept?', a: 'Plans can be paid by card, bank debit (via PayPal, GoCardless or Square where available) or USD-pegged stablecoins such as USDC and USDT.' },
-  { q: 'Can I change or cancel my plan anytime?', a: 'Absolutely. Upgrade, downgrade or cancel at any time from your billing settings. Annual plans are prorated when you upgrade.' },
+  { q: 'Can I change or cancel my plan anytime?', a: 'Yes. Upgrade, downgrade or cancel at any time from your billing settings.' },
   { q: 'Is my data secure?', a: 'Platform credentials are encrypted at rest, AI keys never reach the browser, and we apply prompt-injection defenses, rate limiting and strict security headers.' },
-  { q: 'Do you offer discounts for agencies or nonprofits?', a: 'Yes. Agencies managing 10+ clients and registered nonprofits qualify for special pricing. Book a call with our team to learn more.' },
 ];
 
 export const FOOTER_COLUMNS = [
   { title: 'Product', links: [
-    { label: 'Dashboard', href: '#dashboard' }, { label: 'Features', href: '#features' },
+    { label: 'Services', href: '#services' }, { label: 'Features', href: '#features' },
     { label: 'Pricing', href: '#pricing' }, { label: 'FAQ', href: '#faq' },
   ] },
   { title: 'Company', links: [
-    { label: 'About', href: '#about' }, { label: 'Customers', href: '#testimonials' },
-    { label: 'Contact Sales', href: BOOKING_URL }, { label: 'Careers', href: '#about' },
+    { label: 'About', href: '#about' }, { label: 'Contact Sales', href: BOOKING_URL },
+    { label: 'Book a Call', href: BOOKING_URL },
   ] },
   { title: 'Resources', links: [
     { label: 'Watch Demo', href: '#demo' }, { label: 'Get Started', href: '#cta' },
-    { label: 'Book a Call', href: BOOKING_URL }, { label: 'Help Center', href: '#faq' },
+    { label: 'Help Center', href: '#faq' },
   ] },
 ];
