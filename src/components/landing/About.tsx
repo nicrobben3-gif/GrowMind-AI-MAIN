@@ -2,7 +2,6 @@ import React from 'react';
 import { Target, Heart, Lightbulb, CalendarDays } from 'lucide-react';
 import { BOOKING_URL } from '@/data/site';
 import Reveal from './Reveal';
-import Counter from './Counter';
 
 const VALUES = [
   { icon: Target, title: 'Outcomes over output', body: 'We measure success by the growth our customers see, not the number of posts produced.' },
@@ -18,19 +17,19 @@ const About: React.FC = () => (
         <img src="https://d64gsuwffb70l.cloudfront.net/6b09747f7f11278e6b016baa_1795782004826_a41fcb57.webp" alt="The GrowMind AI team collaborating"
           className="relative aspect-[4/3] w-full rounded-3xl border border-white/10 object-cover shadow-2xl" loading="lazy" />
         <div className="absolute -bottom-6 right-4 sm:-right-6 rounded-2xl border border-white/15 bg-slate-900/90 p-5 shadow-xl backdrop-blur">
-          <Counter value={48} suffix="+" className="text-3xl font-extrabold text-white" />
-          <p className="text-xs text-indigo-300">Countries served</p>
+          <p className="text-lg font-bold text-white">Local service businesses</p>
+          <p className="text-xs text-indigo-300">Salons to roofers</p>
         </div>
       </Reveal>
       <div>
         <Reveal>
           <p className="text-sm font-semibold uppercase tracking-widest text-lime-400">Our mission</p>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-5xl">Give every brand a world-class growth team</h2>
+          <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-5xl">A growth team for local businesses</h2>
           <p className="mt-5 text-lg font-light leading-relaxed text-indigo-200/80">
-            GrowMind AI was founded in 2023 by marketers and machine-learning engineers who were tired of choosing between quality and consistency. We believe great marketing shouldn't require an army — it should require the right intelligence.
+            A local business does not have a marketing department. The owner is on a roof, under a sink or in the salon chair. GrowMind AI answers the calls you miss, writes and posts your social media, and builds your website, so the work still gets done.
           </p>
           <p className="mt-4 font-light leading-relaxed text-indigo-200/70">
-            Today we help 12,000+ creators, startups and agencies publish smarter content, reach the right people at the right moment, and understand what truly drives growth.
+            We build for salons, roofers, plumbers, landscapers, cleaners and auto shops: businesses that win work from the neighbourhood, one call at a time.
           </p>
         </Reveal>
         <div className="mt-8 space-y-4">

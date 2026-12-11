@@ -11,10 +11,10 @@ const CTABanner: React.FC<{ onStartTrial: () => void; onWatchDemo: () => void }>
         <div className="gm-blob absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-violet-500/30 blur-3xl" />
         <div className="relative">
           <h2 className="mx-auto max-w-3xl text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-            Ready to put your growth on autopilot?
+            Ready to stop losing calls?
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-lg font-light text-indigo-100/85">
-            Join 12,000+ brands using GrowMind AI to create, publish and grow — in a fraction of the time.
+            We text back the calls you miss, post your social media and build your website for a flat $300.
           </p>
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <button onClick={onStartTrial} className="gm-glow w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-lime-400 px-8 py-4 font-semibold text-indigo-950 hover:bg-lime-300">

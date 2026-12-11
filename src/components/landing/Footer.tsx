@@ -21,7 +21,7 @@ const Footer: React.FC<{ onOpenLegal: (doc: 'privacy' | 'terms') => void }> = ({
         <div className="lg:col-span-4">
           <Logo />
           <p className="mt-4 max-w-sm text-sm font-light leading-relaxed text-indigo-200/70">
-            The AI growth platform that creates on-brand content, publishes it at the perfect time, and shows you what's working.
+            Missed-call text-back, social posting and websites for local service businesses.
           </p>
           <div className="mt-6 flex gap-2">
             {SOCIALS.map((s) => (

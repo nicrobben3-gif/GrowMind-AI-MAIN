@@ -9,7 +9,7 @@ const STEPS = [
     preview: ['LinkedIn — Tue 9:15 AM (predicted +38% reach)', 'Instagram — Wed 6:40 PM (predicted +52% reach)', 'X — Tue 12:05 PM (predicted +21% reach)', 'Status: 3 posts queued'] },
   { icon: BarChart3, title: 'Track what works', body: 'Engagement, reach and conversions roll up into one dashboard, with AI insights explaining each change.',
     preview: ['Reach: 128.4K (+24%)', 'Engagement rate: 6.8% (+1.9 pts)', 'Top post: Instagram carousel', 'Insight: Carousels outperform single images by 2.3x'] },
-  { icon: Rocket, title: 'Grow on autopilot', body: 'GrowMind learns from results and suggests your next best posts, so growth compounds week after week.',
+  { icon: Rocket, title: 'Keep posting', body: 'Write a week of posts in one sitting, then edit and schedule each one from the calendar.',
     preview: ['Suggested: Behind-the-scenes reel (Thu)', 'Suggested: Customer story thread (Fri)', 'Trending hashtag: #springstyle (+340%)', 'Weekly growth forecast: +12% followers'] },
 ];
 const STEP_MS = 5000;

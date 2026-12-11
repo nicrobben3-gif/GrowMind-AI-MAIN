@@ -1,21 +1,6 @@
 import React from 'react';
-import { FEATURES, STATS } from '@/data/site';
+import { FEATURES } from '@/data/site';
 import Reveal from './Reveal';
-import Counter from './Counter';
-
-export const StatsBand: React.FC = () => (
-  <section className="relative bg-gradient-to-r from-indigo-950 via-violet-950 to-indigo-950 py-16">
-    <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 px-4 sm:px-6 lg:grid-cols-4 lg:px-8">
-      {STATS.map((s, i) => (
-        <Reveal key={s.label} delay={i * 100} className="text-center">
-          <Counter value={s.value} suffix={s.suffix} decimals={s.decimals ?? 0}
-            className="block text-4xl font-extrabold tracking-tight text-white sm:text-5xl" />
-          <p className="mt-2 text-sm font-light text-indigo-200/80">{s.label}</p>
-        </Reveal>
-      ))}
-    </div>
-  </section>
-);
 
 const Features: React.FC = () => (
   <section id="features" className="relative overflow-hidden bg-slate-950 py-24 sm:py-32">
@@ -23,8 +8,8 @@ const Features: React.FC = () => (
     <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <Reveal className="mx-auto max-w-2xl text-center">
         <p className="text-sm font-semibold uppercase tracking-widest text-lime-400">Features</p>
-        <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-5xl">Everything you need to grow, in one AI workspace</h2>
-        <p className="mt-4 text-lg font-light text-indigo-200/80">Replace five disconnected tools with one intelligent platform that creates, publishes and learns.</p>
+        <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-5xl">One workspace for your social media</h2>
+        <p className="mt-4 text-lg font-light text-indigo-200/80">Write a week of posts in one sitting, put them in a queue, and see what got people to call.</p>
       </Reveal>
       <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {FEATURES.map((f, i) => (
