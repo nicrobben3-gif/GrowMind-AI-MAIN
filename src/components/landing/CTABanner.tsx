@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Play, ShieldCheck, Clock, CreditCard } from 'lucide-react';
+import { ArrowRight, Play, ShieldCheck, CreditCard } from 'lucide-react';
 import Reveal from './Reveal';
 
 const CTABanner: React.FC<{ onStartTrial: () => void; onWatchDemo: () => void }> = ({ onStartTrial, onWatchDemo }) => (
@@ -26,7 +26,6 @@ const CTABanner: React.FC<{ onStartTrial: () => void; onWatchDemo: () => void }>
           </div>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-indigo-100/75">
             <span className="flex items-center gap-1.5"><CreditCard className="h-4 w-4" />No credit card</span>
-            <span className="flex items-center gap-1.5"><Clock className="h-4 w-4" />Setup in 2 minutes</span>
             <span className="flex items-center gap-1.5"><ShieldCheck className="h-4 w-4" />Cancel anytime</span>
           </div>
         </div>

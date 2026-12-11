@@ -24,7 +24,7 @@ const HeroMockup: React.FC = () => {
           <div className="flex gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full bg-rose-400" /><span className="h-2.5 w-2.5 rounded-full bg-amber-400" /><span className="h-2.5 w-2.5 rounded-full bg-lime-400" />
           </div>
-          <span className="flex items-center gap-1.5 text-[11px] text-lime-300"><span className="gm-pulse-dot h-1.5 w-1.5 rounded-full bg-lime-400" />Live</span>
+          <span className="text-[11px] text-indigo-300">Example view</span>
         </div>
         <div className="mt-4 grid grid-cols-3 gap-3">
           {[
@@ -54,6 +54,7 @@ const HeroMockup: React.FC = () => {
           <Sparkles className="h-4 w-4 shrink-0 text-lime-400 mt-0.5" />
           <p key={tick} className="text-xs text-lime-50 animate-fade-in">{insights[tick % insights.length]}</p>
         </div>
+        <p className="mt-3 text-[10px] leading-relaxed text-indigo-300/60">Example dashboard. The numbers are sample data, not a customer account.</p>
       </div>
 
       <div className="gm-float-delay absolute -left-4 sm:-left-10 -bottom-6 hidden sm:flex items-center gap-3 rounded-xl border border-white/15 bg-slate-900/90 px-4 py-3 shadow-xl backdrop-blur">
