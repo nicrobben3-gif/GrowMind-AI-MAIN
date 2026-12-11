@@ -89,7 +89,7 @@ const Hero: React.FC<{ onStartTrial: () => void; onWatchDemo: () => void }> = ({
         </p>
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
           <button onClick={onStartTrial} className="gm-glow w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-lime-400 px-7 py-4 text-base font-semibold text-indigo-950 hover:bg-lime-300">
-            Start Free Trial <ArrowRight className="h-5 w-5" />
+            Start free <ArrowRight className="h-5 w-5" />
           </button>
           <button id="demo" onClick={onWatchDemo} className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-7 py-4 text-base font-semibold text-white hover:bg-white/10 transition">
             <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/15"><Play className="h-3.5 w-3.5 fill-white" /></span>

@@ -18,7 +18,7 @@ const CTABanner: React.FC<{ onStartTrial: () => void; onWatchDemo: () => void }>
           </p>
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <button onClick={onStartTrial} className="gm-glow w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-lime-400 px-8 py-4 font-semibold text-indigo-950 hover:bg-lime-300">
-              Start Free Trial <ArrowRight className="h-5 w-5" />
+              Start free <ArrowRight className="h-5 w-5" />
             </button>
             <button onClick={onWatchDemo} className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/5 px-8 py-4 font-semibold text-white hover:bg-white/15 transition">
               <Play className="h-4 w-4 fill-white" />Watch Demo
