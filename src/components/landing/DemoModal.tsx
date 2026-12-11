@@ -9,7 +9,7 @@ const STEPS = [
     preview: ['LinkedIn — Tue 9:15 AM (predicted +38% reach)', 'Instagram — Wed 6:40 PM (predicted +52% reach)', 'X — Tue 12:05 PM (predicted +21% reach)', 'Status: 3 posts queued'] },
   { icon: BarChart3, title: 'Track what works', body: 'Engagement, reach and conversions roll up into one dashboard, with AI insights explaining each change.',
     preview: ['Reach: 128.4K (+24%)', 'Engagement rate: 6.8% (+1.9 pts)', 'Top post: Instagram carousel', 'Insight: Carousels outperform single images by 2.3x'] },
-  { icon: Rocket, title: 'Grow on autopilot', body: 'GrowMind learns from results and suggests your next best posts, so growth compounds week after week.',
+  { icon: Rocket, title: 'Keep posting', body: 'Write a week of posts in one sitting, then edit and schedule each one from the calendar.',
     preview: ['Suggested: Behind-the-scenes reel (Thu)', 'Suggested: Customer story thread (Fri)', 'Trending hashtag: #springstyle (+340%)', 'Weekly growth forecast: +12% followers'] },
 ];
 const STEP_MS = 5000;
@@ -81,7 +81,7 @@ const DemoModal: React.FC<{ open: boolean; onClose: () => void; onStartTrial: ()
           <button onClick={() => go(step + 1)} className="rounded-lg border border-white/15 p-2 text-white hover:bg-white/10" aria-label="Next"><ChevronRight className="h-4 w-4" /></button>
         </div>
         <button onClick={() => { onClose(); onStartTrial(); }} className="gm-glow rounded-xl bg-lime-400 px-5 py-2.5 font-semibold text-indigo-950 hover:bg-lime-300">
-          Start Free Trial
+          Start free
         </button>
       </div>
     </Modal>

@@ -64,7 +64,7 @@ const Navbar: React.FC<{ onStartTrial: () => void; onSignIn: () => void; userEma
             <>
               <button onClick={onSignIn} className="px-3 py-2 text-sm font-medium text-indigo-100 hover:text-white">Sign in</button>
               <button onClick={onStartTrial} className="gm-glow rounded-xl bg-lime-400 px-4 py-2 text-sm font-semibold text-indigo-950 hover:bg-lime-300">
-                Start Free Trial
+                Start free
               </button>
             </>
           )}
@@ -92,7 +92,7 @@ const Navbar: React.FC<{ onStartTrial: () => void; onSignIn: () => void; userEma
             ) : (
               <>
                 <button onClick={() => { setOpen(false); onSignIn(); }} className="rounded-xl border border-white/20 py-3 font-medium text-white">Sign in</button>
-                <button onClick={() => { setOpen(false); onStartTrial(); }} className="rounded-xl bg-lime-400 py-3 font-semibold text-indigo-950">Start Free Trial</button>
+                <button onClick={() => { setOpen(false); onStartTrial(); }} className="rounded-xl bg-lime-400 py-3 font-semibold text-indigo-950">Start free</button>
               </>
             )}
           </div>
