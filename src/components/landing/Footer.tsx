@@ -15,22 +15,22 @@ const Footer: React.FC<{ onOpenLegal: (doc: 'privacy' | 'terms') => void }> = ({
             Missed-call text-back, social posting and websites for local service businesses.
           </p>
         </div>
-        <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-4">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:col-span-5">
           {FOOTER_COLUMNS.map((col) => (
-            <div key={col.title}>
-              <h4 className="text-sm font-semibold text-white">{col.title}</h4>
+            <div key={col.title} className="min-w-max">
+              <h4 className="whitespace-nowrap text-sm font-semibold text-white">{col.title}</h4>
               <ul className="mt-4 space-y-3">
                 {col.links.map((l) => (
                   <li key={l.label}>
                     <a href={l.href} {...(isExternal(l.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                      className="text-sm text-indigo-200/70 hover:text-white transition">{l.label}</a>
+                      className="whitespace-nowrap text-sm text-indigo-200/70 hover:text-white transition">{l.label}</a>
                   </li>
                 ))}
               </ul>
             </div>
           ))}
         </div>
-        <div className="lg:col-span-4">
+        <div className="lg:col-span-3">
           <h4 className="text-sm font-semibold text-white">Get growth tips weekly</h4>
           <p className="mt-2 mb-4 text-sm font-light text-indigo-200/70">AI marketing playbooks, trend reports and product updates. No spam.</p>
           <SignupForm source="footer-signup" tags={['newsletter', 'footer-signup']} submitLabel="Subscribe"
