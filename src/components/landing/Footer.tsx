@@ -1,16 +1,7 @@
 import React from 'react';
-import { Twitter, Linkedin, Instagram, Youtube, Github } from 'lucide-react';
 import { BRAND, FOOTER_COLUMNS } from '@/data/site';
 import { Logo } from './Navbar';
 import SignupForm from './SignupForm';
-
-const SOCIALS = [
-  { icon: Twitter, label: 'X / Twitter', href: 'https://x.com' },
-  { icon: Linkedin, label: 'LinkedIn', href: 'https://linkedin.com' },
-  { icon: Instagram, label: 'Instagram', href: 'https://instagram.com' },
-  { icon: Youtube, label: 'YouTube', href: 'https://youtube.com' },
-  { icon: Github, label: 'GitHub', href: 'https://github.com' },
-];
 
 const isExternal = (href: string) => href.startsWith('http');
 
@@ -21,33 +12,25 @@ const Footer: React.FC<{ onOpenLegal: (doc: 'privacy' | 'terms') => void }> = ({
         <div className="lg:col-span-4">
           <Logo />
           <p className="mt-4 max-w-sm text-sm font-light leading-relaxed text-indigo-200/70">
-            The AI growth platform that creates on-brand content, publishes it at the perfect time, and shows you what's working.
+            Missed-call text-back, social posting and websites for local service businesses.
           </p>
-          <div className="mt-6 flex gap-2">
-            {SOCIALS.map((s) => (
-              <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 text-indigo-200 hover:border-lime-400/50 hover:text-lime-400 transition">
-                <s.icon className="h-4 w-4" />
-              </a>
-            ))}
-          </div>
         </div>
-        <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-4">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:col-span-5">
           {FOOTER_COLUMNS.map((col) => (
-            <div key={col.title}>
-              <h4 className="text-sm font-semibold text-white">{col.title}</h4>
+            <div key={col.title} className="min-w-max">
+              <h4 className="whitespace-nowrap text-sm font-semibold text-white">{col.title}</h4>
               <ul className="mt-4 space-y-3">
                 {col.links.map((l) => (
                   <li key={l.label}>
                     <a href={l.href} {...(isExternal(l.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                      className="text-sm text-indigo-200/70 hover:text-white transition">{l.label}</a>
+                      className="whitespace-nowrap text-sm text-indigo-200/70 hover:text-white transition">{l.label}</a>
                   </li>
                 ))}
               </ul>
             </div>
           ))}
         </div>
-        <div className="lg:col-span-4">
+        <div className="lg:col-span-3">
           <h4 className="text-sm font-semibold text-white">Get growth tips weekly</h4>
           <p className="mt-2 mb-4 text-sm font-light text-indigo-200/70">AI marketing playbooks, trend reports and product updates. No spam.</p>
           <SignupForm source="footer-signup" tags={['newsletter', 'footer-signup']} submitLabel="Subscribe"

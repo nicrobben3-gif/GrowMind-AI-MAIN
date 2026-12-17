@@ -6,9 +6,9 @@ import { useSession } from '@/hooks/useSession';
 import Navbar from './landing/Navbar';
 import Hero from './landing/Hero';
 import DashboardPreview from './landing/DashboardPreview';
-import Features, { StatsBand } from './landing/Features';
+import Features from './landing/Features';
 import Pricing, { type Billing } from './landing/Pricing';
-import Testimonials from './landing/Testimonials';
+import Services from './landing/Services';
 import About from './landing/About';
 import FAQ from './landing/FAQ';
 import CTABanner from './landing/CTABanner';
@@ -57,11 +57,10 @@ const AppLayout: React.FC = () => {
       <Navbar onStartTrial={openTrial} onSignIn={() => setAuthOpen(true)} userEmail={userEmail} onSignOut={signOut} />
       <main>
         <Hero onStartTrial={openTrial} onWatchDemo={openDemo} />
+        <Services />
         <DashboardPreview onRequireAuth={() => setAuthOpen(true)} />
-        <StatsBand />
         <Features />
         <Pricing onSelectPlan={(planId, billing) => setTrial({ open: true, planId, billing })} />
-        <Testimonials />
         <About />
         <FAQ />
         <CTABanner onStartTrial={openTrial} onWatchDemo={openDemo} />

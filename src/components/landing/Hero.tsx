@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Play, ArrowRight, TrendingUp, Sparkles, Star, Zap } from 'lucide-react';
-import { LOGOS } from '@/data/site';
+import { Play, ArrowRight, TrendingUp, Sparkles, Zap } from 'lucide-react';
 
 const BARS = [38, 52, 45, 61, 58, 72, 68, 84, 79, 92, 88, 100];
 
@@ -21,12 +20,13 @@ const HeroMockup: React.FC = () => {
     <div className="relative mx-auto w-full max-w-xl">
       <div className="absolute -inset-6 rounded-[2rem] bg-gradient-to-tr from-violet-600/40 via-indigo-500/20 to-lime-400/30 blur-3xl" />
       <div className="gm-float relative rounded-2xl border border-white/15 bg-slate-900/80 p-5 shadow-2xl shadow-indigo-950/60 backdrop-blur-xl">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center gap-2">
           <div className="flex gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full bg-rose-400" /><span className="h-2.5 w-2.5 rounded-full bg-amber-400" /><span className="h-2.5 w-2.5 rounded-full bg-lime-400" />
           </div>
-          <span className="flex items-center gap-1.5 text-[11px] text-lime-300"><span className="gm-pulse-dot h-1.5 w-1.5 rounded-full bg-lime-400" />Live</span>
+          <span className="text-[11px] text-indigo-300">Example view</span>
         </div>
+        <p className="mt-2 text-[10px] leading-relaxed text-indigo-300/60">Example dashboard. The numbers are sample data, not a customer account.</p>
         <div className="mt-4 grid grid-cols-3 gap-3">
           {[
             { l: 'Followers', v: followers.toLocaleString(), c: '+12.4%' },
@@ -78,20 +78,19 @@ const Hero: React.FC<{ onStartTrial: () => void; onWatchDemo: () => void }> = ({
     <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
       <div className="text-center lg:text-left animate-slide-in">
         <a href="#features" className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-indigo-100 hover:bg-white/10">
-          <span className="rounded-full bg-lime-400 px-2 py-0.5 text-[10px] font-bold text-indigo-950">NEW</span>
-          Brand Voice Training 2.0 is live <ArrowRight className="h-3 w-3" />
+          <span className="rounded-full bg-lime-400 px-2 py-0.5 text-[10px] font-bold text-indigo-950">LOCAL</span>
+          Made for local service businesses <ArrowRight className="h-3 w-3" />
         </a>
         <h1 className="mt-6 text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
-          Grow your brand on{' '}
-          <span className="bg-gradient-to-r from-violet-300 via-indigo-200 to-lime-300 bg-clip-text text-transparent">autopilot</span>{' '}
-          with AI that thinks like a marketer
+          Missed calls are lost jobs.{' '}
+          <span className="bg-gradient-to-r from-violet-300 via-indigo-200 to-lime-300 bg-clip-text text-transparent">We text the caller back for you.</span>
         </h1>
         <p className="mx-auto lg:mx-0 mt-6 max-w-xl text-lg font-light text-indigo-100/80">
-          GrowMind AI writes on-brand content, publishes it at the perfect moment across every platform, and tells you exactly what's driving growth.
+          AI missed-call text-back, social posting and websites for local service businesses.
         </p>
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
           <button onClick={onStartTrial} className="gm-glow w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-lime-400 px-7 py-4 text-base font-semibold text-indigo-950 hover:bg-lime-300">
-            Start Free Trial <ArrowRight className="h-5 w-5" />
+            Start free <ArrowRight className="h-5 w-5" />
           </button>
           <button id="demo" onClick={onWatchDemo} className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-7 py-4 text-base font-semibold text-white hover:bg-white/10 transition">
             <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/15"><Play className="h-3.5 w-3.5 fill-white" /></span>
@@ -99,26 +98,18 @@ const Hero: React.FC<{ onStartTrial: () => void; onWatchDemo: () => void }> = ({
           </button>
         </div>
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 text-sm text-indigo-200/80">
-          <div className="flex items-center gap-1">
-            {Array.from({ length: 5 }).map((_, i) => <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />)}
-            <span className="ml-2">4.9/5 from 2,400+ reviews</span>
-          </div>
-          <span className="hidden sm:inline text-white/20">|</span>
           <span>No credit card required</span>
+          <span className="hidden sm:inline text-white/20">|</span>
+          <span>Works on the phone number you already use</span>
         </div>
       </div>
       <HeroMockup />
     </div>
 
     <div className="relative mx-auto mt-20 max-w-7xl px-4 sm:px-6 lg:px-8">
-      <p className="text-center text-xs font-semibold uppercase tracking-widest text-indigo-300/70">Trusted by 12,000+ fast-growing teams</p>
-      <div className="mt-6 overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_15%,black_85%,transparent)]">
-        <div className="gm-marquee flex w-max gap-14">
-          {[...LOGOS, ...LOGOS].map((l, i) => (
-            <span key={i} className="text-2xl font-bold tracking-tight text-white/40 hover:text-white/80 transition">{l}</span>
-          ))}
-        </div>
-      </div>
+      <p className="text-center text-sm font-light text-indigo-200/70">
+        Built for salons, roofers, plumbers, landscapers, cleaners and auto shops.
+      </p>
     </div>
   </section>
 );
